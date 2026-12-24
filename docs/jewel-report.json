@@ -1,0 +1,38 @@
+{
+  "shipped": "meshopt",
+  "pieces": [
+    {
+      "name": "braise",
+      "stones": 121,
+      "triangles": 125832,
+      "none": 519168,
+      "noneGzip": 232846,
+      "draco": 97860,
+      "dracoGzip": 71630,
+      "meshopt": 194196,
+      "meshoptGzip": 74106
+    },
+    {
+      "name": "seve",
+      "stones": 156,
+      "triangles": 131758,
+      "none": 537224,
+      "noneGzip": 292237,
+      "draco": 107196,
+      "dracoGzip": 74783,
+      "meshopt": 212264,
+      "meshoptGzip": 101785
+    },
+    {
+      "name": "onde",
+      "stones": 120,
+      "triangles": 168504,
+      "none": 1056740,
+      "noneGzip": 533470,
+      "draco": 179704,
+      "dracoGzip": 139818,
+      "meshopt": 364632,
+      "meshoptGzip": 139446
+    }
+  ]
+}
