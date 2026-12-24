@@ -1,0 +1,107 @@
+@import './fonts.css';
+
+:root {
+  --ivory: #fbeee6;
+  --gutter: clamp(20px, 5vw, 88px);
+  --display: 'Italiana', 'Italiana Fallback', serif;
+  --ease: cubic-bezier(0.22, 0.7, 0.16, 1);
+  color-scheme: dark;
+}
+
+/* One ground per piece, each dark enough for ivory text (at least 9:1). The
+   same colours are in src/story/timeline.ts, which blends between them. */
+[data-piece='braise'] {
+  --ground: #3d0a1d;
+}
+[data-piece='seve'] {
+  --ground: #053327;
+}
+[data-piece='onde'] {
+  --ground: #0c1a4d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: #1a0d1f;
+}
+
+body {
+  margin: 0;
+  color: var(--ivory);
+  font: 400 1.25rem/1.5 'Alegreya Sans', 'Alegreya Sans Fallback', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--ivory);
+  color: #1a0d1f;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 10px 18px;
+  background: var(--ivory);
+  color: #1a0d1f;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* Focused by links that lead there. The outline is for controls. */
+[tabindex='-1']:focus {
+  outline: none;
+}

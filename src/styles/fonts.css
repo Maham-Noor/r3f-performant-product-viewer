@@ -1,0 +1,41 @@
+/* Served from our own files. Only the Latin letters this page uses. */
+@font-face {
+  font-family: 'Italiana';
+  src: url('@fontsource/italiana/files/italiana-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* System fonts stretched to the measurements of the fonts above. If a web font
+   arrives late, the letters change shape but nothing on the page moves. */
+@font-face {
+  font-family: 'Italiana Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Tinos');
+  size-adjust: 105.9%;
+  ascent-override: 87.8%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Roboto');
+  size-adjust: 85.8%;
+  ascent-override: 93.2%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+}
