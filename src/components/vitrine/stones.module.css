@@ -1,0 +1,98 @@
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.picker input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A small cut stone: eight facets around a flat top. */
+.stone {
+  --a: color-mix(in oklab, var(--stone), white 34%);
+  --b: color-mix(in oklab, var(--stone), black 18%);
+  position: relative;
+  width: 30px;
+  height: 30px;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background: conic-gradient(
+    from 22.5deg,
+    var(--stone) 45deg,
+    var(--b) 0 90deg,
+    var(--a) 0 135deg,
+    var(--b) 0 180deg,
+    var(--stone) 0 225deg,
+    var(--a) 0 270deg,
+    var(--b) 0 315deg,
+    var(--a) 0
+  );
+  transition: transform 420ms var(--ease);
+}
+.stone::after {
+  content: '';
+  position: absolute;
+  inset: 26%;
+  clip-path: inherit;
+  background: linear-gradient(120deg, var(--a) 46%, var(--stone) 0);
+}
+
+.label {
+  padding-block: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 420ms var(--ease);
+}
+.picker input:checked ~ .label,
+.picker label:hover .label {
+  background-size: 100% 1px;
+}
+.picker input:checked ~ .stone {
+  transform: rotate(45deg) scale(1.22);
+}
+.picker input:focus-visible ~ .label {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.stone[data-stone='ruby'] { --stone: #c8123c; }
+.stone[data-stone='morganite'] { --stone: #f0a596; }
+.stone[data-stone='sapphire'] { --stone: #2448dc; }
+.stone[data-stone='emerald'] { --stone: #0d9a58; }
+.stone[data-stone='aquamarine'] { --stone: #7dd2e4; }
+.stone[data-stone='amethyst'] { --stone: #8038d0; }
+
+@media (max-width: 480px) {
+  .picker {
+    gap: 4px 12px;
+  }
+  .picker label {
+    gap: 7px;
+  }
+  .stone {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone,
+  .label {
+    transition: none;
+  }
+}

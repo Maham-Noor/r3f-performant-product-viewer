@@ -1,0 +1,466 @@
+.story {
+  position: relative;
+  isolation: isolate;
+  /* Photos may reach past the edge. `clip`, because `hidden` stops sticky layers. */
+  overflow-x: clip;
+  background: #3d0a1d;
+  /* Sideways swipes turn the jewel, everything else scrolls the page. */
+  touch-action: pan-y;
+}
+.story[data-live] {
+  cursor: grab;
+}
+.story[data-turning] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* A layer of its own, so a colour change repaints this and nothing else. */
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: background-color;
+}
+
+/* Layers: ground, big names, jewels, text. The names pass behind the stones. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms ease;
+}
+.story[data-live] .stage {
+  opacity: 1;
+}
+
+.opening,
+.chapter,
+.closer,
+.portrait {
+  position: relative;
+  display: grid;
+  /* Never wider than the screen, whatever is inside. */
+  grid-template-columns: minmax(0, 1fr);
+  view-timeline: --scene block;
+}
+.opening {
+  height: 145svh;
+}
+.chapter {
+  height: 165svh;
+}
+.closer {
+  height: 230svh;
+}
+/* The last screen of this is spent under the vitrine, which arrives 60svh in:
+   `HOLD` in timeline.ts has to come before that. */
+.portrait {
+  height: 260svh;
+}
+
+/* Every layer fills the screen and stays while its section passes. */
+.wordmark,
+.title,
+.photo,
+.lead,
+.copy {
+  position: sticky;
+  top: 0;
+  grid-area: 1 / 1;
+  height: 100svh;
+  align-self: start;
+}
+
+.wordmark,
+.title {
+  z-index: 1;
+  overflow: clip;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+.wordmark {
+  /* Always below the header, however short the screen. */
+  padding-top: max(98px, calc(44.5svh - 0.56em));
+  font-size: min(37vw, 60svh);
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+.title {
+  padding: max(98px, 15svh) var(--gutter) 0;
+  font-size: min(calc(172vw / var(--letters)), 50svh);
+  letter-spacing: -0.02em;
+}
+[data-side='end'] > .title {
+  text-align: right;
+}
+.title span {
+  display: inline-block;
+}
+
+.photo {
+  z-index: 2;
+  display: grid;
+  /* Fixed tracks: a photo wider than the screen would stretch them, and then
+     hang over on the right only. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  overflow: clip;
+  pointer-events: none;
+  transition:
+    opacity 700ms ease 200ms,
+    visibility 0s 900ms;
+}
+.photo img {
+  display: block;
+  max-width: none;
+  /* The size of the 3D jewel at the start: both fade into each other. */
+  width: calc(1.16 * min(100vw, 100svh));
+  height: auto;
+}
+.opening .photo img {
+  translate: 0 25svh;
+}
+/* Once faded they are skipped entirely, and their space stays reserved. */
+.story[data-live] .photo {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.lead {
+  z-index: 3;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  padding: 0 var(--gutter) 7svh;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.lead p {
+  max-width: 15em;
+}
+
+.copy {
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  padding: 0 var(--gutter) 11svh;
+  pointer-events: none;
+}
+.copy > * {
+  pointer-events: auto;
+  max-width: 30em;
+  cursor: auto;
+}
+[data-side='end'] > .copy > * {
+  grid-column: 2;
+  justify-self: end;
+}
+.chapter .copy p {
+  margin-bottom: 20px;
+  font-size: clamp(1.25rem, 1.75vw, 1.6875rem);
+  line-height: 1.38;
+}
+.closer .copy {
+  align-items: center;
+  padding-bottom: 0;
+}
+.closer h3 {
+  margin-bottom: 0.35em;
+  font-size: clamp(2.75rem, 6vw, 6rem);
+  line-height: 0.98;
+}
+.closer p {
+  max-width: 19em;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.portrait h2 {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  grid-area: 1 / 1;
+  align-self: start;
+  padding: 11svh var(--gutter) 0;
+  font-size: clamp(2.5rem, 4.4vw, 4.5rem);
+  line-height: 1;
+  text-align: center;
+}
+.portrait ul {
+  position: sticky;
+  top: 0;
+  grid-area: 1 / 1;
+  align-self: start;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 100svh;
+  margin: 0;
+  padding: 0 4vw;
+  list-style: none;
+}
+.portrait li {
+  position: relative;
+  display: grid;
+}
+.portrait .photo {
+  position: absolute;
+  inset: 0;
+  align-self: stretch;
+  height: auto;
+}
+.portrait .photo img {
+  width: 128%;
+}
+.portrait a {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding-bottom: 12svh;
+  text-align: center;
+  text-decoration: none;
+  outline-offset: -12px;
+}
+.name {
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 3.6vw, 3.75rem);
+  line-height: 1.1;
+  background: linear-gradient(currentColor, currentColor) 50% 100% / 0 1px no-repeat;
+  transition: background-size 520ms var(--ease);
+}
+.portrait a:hover .name,
+.portrait a:focus-visible .name {
+  background-size: 100% 1px;
+}
+
+/* Tall screens: jewel above, text below. */
+@media (orientation: portrait) {
+  .wordmark {
+    padding-top: max(98px, 15svh);
+    font-size: 38vw;
+  }
+  .photo img {
+    width: 172vw;
+  }
+  .opening .photo img {
+    translate: 0 0;
+  }
+  .lead p {
+    max-width: 20em;
+  }
+  .title {
+    padding-top: max(92px, 11svh);
+    font-size: calc(166vw / var(--letters));
+  }
+  .copy,
+  .closer .copy {
+    grid-template-columns: 1fr;
+    align-items: end;
+    padding-bottom: 7svh;
+  }
+  [data-side='end'] > .copy > * {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .chapter .photo {
+    align-items: start;
+    padding-top: 6svh;
+  }
+  .portrait h2 {
+    padding-top: 11svh;
+    font-size: 2.25rem;
+  }
+  .portrait ul {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    padding: 18svh var(--gutter) 5svh;
+  }
+  .portrait a {
+    align-content: center;
+    justify-items: end;
+    padding: 0;
+    text-align: right;
+  }
+  .portrait li:nth-child(even) a {
+    justify-items: start;
+    text-align: left;
+  }
+  .portrait .photo {
+    inset: 0 40% 0 -10%;
+  }
+  .portrait li:nth-child(even) .photo {
+    inset: 0 -2% 0 40%;
+  }
+}
+
+/* Text opens like an eye, in the outline of a navette-cut stone, and leaves
+   upward. Plain CSS tied to the scroll position: it costs no script, and
+   browsers without it simply show the text. The big names only fade and move,
+   because the browser can do that without repainting such large letters. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .copy > *,
+    .title span,
+    .wordmark,
+    .lead {
+      animation: pass linear both;
+      animation-timeline: --scene;
+    }
+    .title span {
+      animation-name: rise;
+    }
+    .wordmark,
+    .lead {
+      animation-name: leave;
+    }
+  }
+}
+
+/* Close-ups reach the top of the screen. This keeps the header readable, and is
+   gone before the dive, whose colours it would not match. */
+@supports (animation-timeline: view()) {
+  .closer::before {
+    content: '';
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    grid-area: 1 / 1;
+    align-self: start;
+    height: 132px;
+    background: linear-gradient(var(--ground) 38%, transparent);
+    pointer-events: none;
+    animation: shade linear both;
+    animation-timeline: --scene;
+  }
+}
+
+@keyframes shade {
+  entry 92% {
+    opacity: 0;
+  }
+  contain 6% {
+    opacity: 0.86;
+  }
+  contain 80% {
+    opacity: 0.86;
+  }
+  contain 100% {
+    opacity: 0;
+  }
+  exit 100% {
+    opacity: 0;
+  }
+}
+@keyframes pass {
+  entry 72% {
+    clip-path: polygon(-4% 50%, 50% 50%, 104% 50%, 104% 50%, 50% 50%, -4% 50%);
+  }
+  entry 88% {
+    clip-path: polygon(-4% 50%, 50% -12%, 104% 50%, 104% 50%, 50% 112%, -4% 50%);
+  }
+  entry 100% {
+    clip-path: polygon(-4% -12%, 50% -12%, 104% -12%, 104% 112%, 50% 112%, -4% 112%);
+  }
+  exit 0% {
+    clip-path: polygon(-4% -12%, 50% -12%, 104% -12%, 104% 112%, 50% 112%, -4% 112%);
+    opacity: 1;
+    transform: none;
+  }
+  exit 34% {
+    opacity: 0;
+    transform: translateY(-4svh);
+  }
+  exit 100% {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  entry 30% {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+  entry 100% {
+    opacity: 1;
+    transform: none;
+  }
+  /* Gone before the section starts to scroll, so it never crosses the header. */
+  contain 62% {
+    opacity: 1;
+  }
+  contain 100% {
+    opacity: 0;
+  }
+  exit 100% {
+    opacity: 0;
+  }
+}
+@keyframes leave {
+  contain 15% {
+    opacity: 1;
+  }
+  contain 100% {
+    opacity: 0;
+  }
+  exit 100% {
+    opacity: 0;
+  }
+}
+
+/* Without 3D each scene keeps its own photo. Close-ups take the side without
+   text and fade out toward it. */
+.closer .photo img {
+  width: 68vw;
+  height: 100svh;
+  object-fit: cover;
+}
+.closer .photo {
+  justify-items: end;
+  mask-image: linear-gradient(to right, transparent 34%, #000 58%);
+}
+.closer[data-side='end'] .photo {
+  justify-items: start;
+  mask-image: linear-gradient(to left, transparent 34%, #000 58%);
+}
+.chapter .photo {
+  justify-items: start;
+}
+.chapter[data-side='start'] .photo {
+  justify-items: end;
+}
+.chapter .photo img {
+  width: calc(1.35 * min(66vw, 100svh));
+}
+@media (orientation: portrait) {
+  .chapter .photo,
+  .chapter[data-side='start'] .photo {
+    justify-items: center;
+  }
+  .chapter .photo img {
+    width: 128vw;
+  }
+  .closer .photo,
+  .closer[data-side='end'] .photo {
+    place-items: start center;
+    mask-image: linear-gradient(to top, transparent 32%, #000 48%);
+  }
+  .closer .photo img {
+    width: 100vw;
+    height: 68svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .photo,
+  .name {
+    transition: none;
+  }
+}
