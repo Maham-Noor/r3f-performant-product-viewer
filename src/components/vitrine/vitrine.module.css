@@ -1,0 +1,107 @@
+.vitrine {
+  position: relative;
+  z-index: 3;
+  /* Slides over the last scene of the story, which stays where it is. */
+  margin-top: -100svh;
+  min-height: 100svh;
+  padding: clamp(40px, 7vh, 88px) var(--gutter) clamp(56px, 9vh, 112px);
+  background: var(--ground);
+  transition: background-color 700ms ease;
+}
+
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(24px, 5vw, 80px);
+  margin: 0 0 clamp(16px, 4vh, 48px);
+  padding: 0;
+  border: 0;
+}
+.pieces label {
+  position: relative;
+  cursor: pointer;
+}
+.pieces input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pieces span {
+  display: block;
+  padding: 4px 0;
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1.15;
+  background: linear-gradient(currentColor, currentColor) 0 94% / 0 1px no-repeat;
+  opacity: 0.66;
+  transition:
+    background-size 520ms var(--ease),
+    opacity 260ms ease;
+}
+.pieces label:hover span,
+.pieces input:checked + span {
+  opacity: 1;
+}
+.pieces input:checked + span {
+  background-size: 100% 1px;
+}
+.pieces input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px clamp(32px, 5vw, 88px);
+}
+
+.viewer {
+  --viewer-ground: var(--ground);
+}
+
+.about h3 {
+  margin-bottom: 0.4em;
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  line-height: 1.12;
+}
+.about > p {
+  margin-bottom: 18px;
+  max-width: 34em;
+}
+
+.about dl {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.about dl > div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 16px;
+}
+.about dt {
+  font-weight: 500;
+}
+
+@media (max-width: 980px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .viewer {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine,
+  .pieces span {
+    transition: none;
+  }
+}
