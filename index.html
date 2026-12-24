@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isaure, high jewellery in 3D</title>
+    <meta
+      name="description"
+      content="A ruby ring, an emerald necklace and a sapphire bracelet you can travel through and turn in 3D. A React Three Fiber demonstration."
+    />
+    <meta name="theme-color" content="#3d0a1d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- The largest thing on the page. Starts downloading before any script. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      fetchpriority="high"
+      imagesrcset="/images/braise/ruby-front-640.avif 640w, /images/braise/ruby-front-1200.avif 1200w, /images/braise/ruby-front-1800.avif 1800w"
+      imagesizes="(orientation: portrait) 150vw, 130svh"
+    />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/italiana/files/italiana-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
