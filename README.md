@@ -1,5 +1,9 @@
 # r3f-performant-product-viewer
 
+**Live: [r3f-performant-product-viewer.vercel.app](https://r3f-performant-product-viewer.vercel.app/)**
+([3D](https://r3f-performant-product-viewer.vercel.app/?viewer=3d) or
+[photos](https://r3f-performant-product-viewer.vercel.app/?viewer=photos) without the automatic choice)
+
 A reusable 3D product viewer and a scroll-driven 3D story, built with React Three
 Fiber around a performance budget. The demo product is Isaure, an invented
 jewellery house with three pieces: a ring (Braise), a necklace (Sève) and a
@@ -136,8 +140,9 @@ CDN, and is only fetched for DRACO files.
 
 DRACO files are smaller, but need a decoder of their own (about 75 kB gzip) that
 has to start up first. Meshopt's decoder is already part of the loader, and with
-gzip or Brotli on the server the gap nearly closes. **Turn on compression for
-`.glb` on your host**; many skip it.
+gzip or Brotli on the server the gap nearly closes. The live site
+sends the ring as 77 kB with Brotli. **Check that your host compresses `.glb`**;
+many don't.
 
 For models with textures, the usual steps with the glTF-Transform CLI are:
 
