@@ -10,3 +10,7 @@ playwright-report
 .claude
 # Local scratch: contact sheets and screenshots
 models-src
+# Secrets
+.env
+.env.*
+!.env.example
