@@ -1,0 +1,236 @@
+/* The viewer brings layout and behaviour. Colours come from the page through
+   currentColor, --viewer-ground and --viewer-focus. */
+.viewer {
+  display: grid;
+  gap: 12px;
+}
+
+.stage {
+  position: relative;
+  /* Reserved before anything loads, so nothing on the page moves. */
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+}
+
+.photo,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.photo {
+  transition: opacity 260ms ease 200ms;
+}
+
+.photo[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Only when switching photos. The first one must be visible at once. */
+.photo[data-changed] img {
+  animation: arrive 380ms ease;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.canvas {
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 320ms ease;
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+/* OrbitControls claims every touch, which would trap people scrolling past.
+   This hands vertical swipes back to the page and keeps sideways ones. */
+.canvas,
+.canvas * {
+  touch-action: pan-y !important;
+}
+
+.message {
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.message p {
+  margin: 0;
+  max-width: 44ch;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+}
+
+.progress {
+  width: 96px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 200ms ease-out;
+}
+
+.forTouch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .forMouse {
+    display: none;
+  }
+  .forTouch {
+    display: inline;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 28px;
+}
+
+.controls button,
+.textButton {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.views,
+.icons,
+.tools {
+  display: flex;
+  align-items: center;
+}
+
+.tools {
+  /* Both sets of buttons fit in the same space. */
+  min-height: 44px;
+  gap: 12px;
+}
+
+.views button {
+  position: relative;
+  padding: 0 14px;
+}
+
+.views button::after {
+  content: '';
+  position: absolute;
+  inset: auto 14px 8px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease-out;
+}
+
+.views button[aria-pressed='true']::after,
+.views button:hover::after {
+  transform: none;
+}
+
+.icons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 50%;
+  transition: background-color 160ms;
+}
+
+.icons button:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.textButton {
+  padding: 0 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.controls .open {
+  padding: 0 22px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--viewer-ground, #111);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  /* Always a row of its own, whichever buttons it holds. */
+  .tools {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 0 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .icons button {
+    width: 40px;
+  }
+  .views button {
+    padding: 0 10px;
+  }
+  .views button::after {
+    inset-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .canvas,
+  .photo[data-changed] img,
+  .progress span,
+  .views button::after {
+    transition: none;
+    animation: none;
+  }
+}
